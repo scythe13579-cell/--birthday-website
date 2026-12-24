@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Jaanu ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="site">
+
+  <nav class="navbar">
+    <a href="#home" class="brand">Jaanu ♡</a>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
+    <div class="nav-links">
+      <a href="#memories">Memories</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#surprise">Surprise</a>
+      <a href="#music">Music</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="sparkle">✧ ˚ · .</div>
+    <p class="eyebrow">A LITTTLE CORNER OF THE INTERNET, JUST FOR YOU</p>
+    <h1>Happy 18th<br><em>Birthday, Jaanu!</em></h1>
+    <p class="hero-sub">To my favourite person, Janhavi Singh ♡</p>
+    <p class="hero-note">One and a half years of us, and so many memories still waiting to be made.</p>
+    <a href="#memories" class="main-btn">Enter our little world ♡</a>
+    <div class="floating-heart">♡</div>
+    <div class="hero-bottom">A LITTLE SOMETHING FOR JANHAVI</div>
+  </section>
+
+  <section id="memories" class="section memories">
+    <p class="eyebrow">A COLLECTION OF LITTLE MOMENTS</p>
+    <h2>Our little <em>memories</em></h2>
+    <p class="intro">Some moments deserve to be kept forever.</p>
+
+    <div class="photo-grid">
+
+      <div class="photo-card">
+        <img src="https://i.ibb.co/jvNrmBCH/IMG-20250930-WA0035.jpg" alt="Our favourite moment">
+        <p>Our Favourite Moment</p>
+        <small>A memory I'll always keep.</small>
+      </div>
+
+      <div class="photo-card tilted">
+        <img src="https://i.ibb.co/ZRF07QvC/IMG-20250928-142204.jpg" alt="Just us being us">
+        <p>Just Us Being Us</p>
+        <small>Nothing fancy, just perfect.</small>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://i.ibb.co/h1KqW3b2/IMG-20260228-WA0012.jpg" alt="One for the books">
+        <p>One For The Books</p>
+        <small>And many more to come.</small>
+      </div>
+
+      <div class="photo-card tilted">
+        <img src="https://i.ibb.co/6Q0L0G1/IMG20260619212324.jpg" alt="The prettiest person">
+        <p>The Prettiest Person</p>
+        <small>Always and forever.</small>
+      </div>
+
+    </div>
+
+    <p class="section-foot">More memories to be added here ♡</p>
+  </section>
+
+  <section id="quiz" class="section quiz-section">
+    <p class="eyebrow">LET'S PLAY A GAME</p>
+    <h2>How well do you <em>know us?</em></h2>
+    <p class="intro">A little quiz, just for you. No pressure, Jaanu!</p>
+
+    <div class="quiz-box">
+      <div class="quiz-progress" id="progress">QUESTION 1 OF 3</div>
+      <h3 id="question">Ready for a little challenge?</h3>
+      <div id="answers" class="answers">
+        <button onclick="startQuiz()">Let's play ♡</button>
+      </div>
+      <p id="quiz-feedback"></p>
+    </div>
+  </section>
+
+  <section id="surprise" class="section surprise-section">
+    <p class="eyebrow">SOMETHING I'VE BEEN SAVING FOR YOU</p>
+    <h2>A little <em>surprise...</em></h2>
+    <p class="intro">There's something waiting for you. Go on, open it.</p>
+
+    <button class="gift" id="gift" onclick="openGift()">
+      <span class="gift-icon">🎁</span>
+      <span>OPEN YOUR GIFT</span>
+    </button>
+
+    <div id="gift-message" class="gift-message">
+      <div class="big-heart">♡</div>
+      <h3>To Janhavi,</h3>
+      <p>Happy 18th, Jaanu ♡.
+
+I genuinely don't know how you manage to be this chaotic and this sweet at the same time. You have your own way of doing things, your own little world, and somehow, you manage to do everything creatively.
+
+I hope this year brings you a lot of things to look forward to, opportunities to do all the creative things you enjoy, and plenty of reasons to be happy.
+
+Here's to 18, and to this new chapter of your life.
+</p>
+      <p class="signature">Wishing the Best for you ♡</p>
+    </div>
+  </section>
+
+  <section id="music" class="section music-section">
+    <p class="eyebrow">A SONG THAT FEELS LIKE YOU</p>
+    <h2><em>Sweet Like You</em></h2>
+    <p class="intro">A little song for your special day ♡</p>
+
+    <div class="music-card">
+
+      <div class="vinyl">
+        <span>♫</span>
+      </div>
+
+      <h3>Put Your Records On</h3>
+      <p>Corinne Bailey Rae</p>
+
+      <audio id="birthday-audio" preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/scythe13579-cell/birthday-music@main/put%20your%20records%20on%20best%20part%20only,%20looped.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <div class="custom-player">
+
+        <button class="play-button" id="play-button" onclick="toggleMusic()" aria-label="Play song">
+          ▶
+        </button>
+
+        <div class="player-details">
+          <div class="progress-container">
+            <input
+              type="range"
+              id="music-progress"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              oninput="seekMusic(this.value)"
+            >
+          </div>
+
+          <div class="time-display">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="music-note" id="music-status">A little something for you ♡</p>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-heart">♡</div>
+    <h2>Happy 18th, Jaanu.</h2>
+    <p>Here's to you, and to everything ahead.</p>
+    <small>MADE ESPECIALLY FOR JANHAVI SINGH</small>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
